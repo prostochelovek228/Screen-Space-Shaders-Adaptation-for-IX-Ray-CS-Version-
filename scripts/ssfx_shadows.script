@@ -1,0 +1,30 @@
+local ssfx_shadows_quality = 0
+
+local ssfx_shadows_volumetric = false
+local ssfx_shadows_volumetric_int = 0
+local ssfx_shadows_volumetric_quality = 0
+
+function apply_shadows_settings()
+    local console = get_console()
+    console:execute("r2_ls_depth_bias -0.00005")
+    console:execute("r2_ls_squality " .. ssfx_shadows_quality)
+    local volumetric = string.format("r4_ssfx_volumetric (%d,%g,%g)",
+        ssfx_shadows_volumetric and 1 or 0,
+        ssfx_shadows_volumetric_int,
+        ssfx_shadows_volumetric_quality)
+    console:execute(volumetric)
+end
+
+function on_option_change()
+    ssfx_shadows_quality = ssfx_001_mcm.ssfx_get_setting("shadows", "lod_quality", ssfx_shadows_settings)
+    ssfx_shadows_volumetric = ssfx_001_mcm.ssfx_get_setting("shadows", "volumetric_force", ssfx_shadows_settings)
+    ssfx_shadows_volumetric_int = ssfx_001_mcm.ssfx_get_setting("shadows", "volumetric_int", ssfx_shadows_settings)
+    ssfx_shadows_volumetric_quality = ssfx_001_mcm.ssfx_get_setting("shadows", "volumetric_quality", ssfx_shadows_settings)
+
+    apply_shadows_settings()
+end
+
+function on_game_start()
+    RegisterScriptCallback("on_option_change", on_option_change)
+    on_option_change()
+end

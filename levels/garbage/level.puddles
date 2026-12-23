@@ -1,0 +1,251 @@
+[pool_001]
+position = 132.0276, 0.0764, -125.1504
+rotation = 0.0
+size_xz = 1.6304, 1.0145
+max_height = 0.0322
+
+[pool_002]
+position = 153.3680, -5.2980, 101.6911
+rotation = 0.0
+size_xz = 1.4053, 0.9994
+max_height = 0.0240
+
+[pool_003]
+position = 73.0200, 0.6020, 171.0835
+rotation = 0.0
+size_xz = 1.3329, 1.0349
+max_height = 0.0240
+
+[pool_004]
+position = 74.4675, 0.6171, 153.9280
+rotation = 0.0
+size_xz = 1.4382, 0.9459
+max_height = 0.0311
+
+[pool_005]
+position = 53.2820, 18.4020, 90.4726
+rotation = 0.0
+size_xz = 1.4717, 1.0289
+max_height = 0.0240
+
+[pool_006]
+position = 16.8500, 0.4020, -24.9500
+rotation = 0.0
+size_xz = 1.2880, 1.0195
+max_height = 0.0240
+
+[pool_007]
+position = -137.6472, 0.4153, -9.5250
+rotation = 0.0
+size_xz = 1.3772, 0.8781
+max_height = 0.0293
+
+[pool_008]
+position = 62.1612, 18.4020, 95.0697
+rotation = 0.0
+size_xz = 1.2966, 0.9833
+max_height = 0.0240
+
+[pool_009]
+position = 2.9079, 0.4020, -195.2800
+rotation = 0.0
+size_xz = 1.4842, 0.7316
+max_height = 0.0240
+
+[pool_010]
+position = -10.7169, 0.4020, 18.3763
+rotation = 0.0
+size_xz = 1.5233, 0.8440
+max_height = 0.0240
+
+[pool_011]
+position = -2.0571, 0.4194, 24.7888
+rotation = 0.0
+size_xz = 1.6398, 0.8992
+max_height = 0.0334
+
+[pool_012]
+position = 85.3304, 18.4020, 103.4823
+rotation = 0.0
+size_xz = 1.1350, 0.9256
+max_height = 0.0240
+
+[pool_013]
+position = -158.1500, 0.4020, 55.0500
+rotation = 0.0
+size_xz = 1.4520, 0.9837
+max_height = 0.0240
+
+[pool_014]
+position = 90.8220, 0.0926, -122.6656
+rotation = 0.0
+size_xz = 1.1106, 0.9883
+max_height = 0.0240
+
+[pool_015]
+position = -125.6500, -0.0980, -164.9500
+rotation = 0.0
+size_xz = 1.2728, 0.8193
+max_height = 0.0240
+
+[pool_016]
+position = -188.0530, 0.4020, -23.2250
+rotation = 0.0
+size_xz = 1.5973, 0.4960
+max_height = 0.0240
+
+[pool_017]
+position = -128.1930, 0.3965, -249.8500
+rotation = 0.0
+size_xz = 1.5837, 0.9040
+max_height = 0.0310
+
+[pool_018]
+position = -140.6500, 0.4020, 60.0500
+rotation = 0.0
+size_xz = 1.5050, 0.9456
+max_height = 0.0240
+
+[pool_019]
+position = 52.4500, 0.6020, 167.0100
+rotation = 0.0
+size_xz = 1.3532, 0.6418
+max_height = 0.0240
+
+[pool_020]
+position = 59.0516, 18.4020, 104.7745
+rotation = 0.0
+size_xz = 1.1706, 0.6919
+max_height = 0.0240
+
+[pool_021]
+position = -123.1500, 0.4020, -59.9500
+rotation = 0.0
+size_xz = 1.2682, 0.8534
+max_height = 0.0240
+
+[pool_022]
+position = 66.8500, 0.4078, -167.4709
+rotation = 0.0
+size_xz = 1.0477, 0.8714
+max_height = 0.0240
+
+[pool_023]
+position = -178.1500, 0.4020, -18.5049
+rotation = 0.0
+size_xz = 1.0522, 0.6751
+max_height = 0.0240
+
+[pool_024]
+position = -261.3800, 0.4020, -14.2200
+rotation = 0.0
+size_xz = 1.0164, 1.0304
+max_height = 0.0240
+
+[pool_025]
+position = 75.6255, 18.4020, 100.6516
+rotation = 0.0
+size_xz = 1.1064, 0.7586
+max_height = 0.0240
+
+[pool_026]
+position = 61.5500, 0.6020, 155.9215
+rotation = 0.0
+size_xz = 1.1377, 0.9193
+max_height = 0.0240
+
+[pool_027]
+position = 39.5539, 0.4020, -147.7465
+rotation = 0.0
+size_xz = 1.2328, 1.0014
+max_height = 0.0240
+
+[pool_028]
+position = 32.2968, 0.3970, 168.2814
+rotation = 0.0
+size_xz = 1.3062, 0.6746
+max_height = 0.0240
+
+[pool_029]
+position = -138.1500, -0.0882, -164.9500
+rotation = 0.0
+size_xz = 1.2695, 0.9495
+max_height = 0.0258
+
+[pool_030]
+position = 88.2448, 0.0923, -111.3750
+rotation = 0.0
+size_xz = 1.0700, 0.9683
+max_height = 0.0240
+
+[pool_031]
+position = -120.6500, -2.5980, -219.9500
+rotation = 0.0
+size_xz = 1.4392, 0.6592
+max_height = 0.0240
+
+[pool_032]
+position = 75.7014, 0.0084, -173.8505
+rotation = 0.0
+size_xz = 0.8613, 0.7754
+max_height = 0.0270
+
+[pool_033]
+position = -168.1612, 0.4694, 37.5773
+rotation = 0.0
+size_xz = 1.3797, 0.6438
+max_height = 0.0338
+
+[pool_034]
+position = -14.3997, 0.4162, -29.9500
+rotation = 0.0
+size_xz = 0.8127, 1.0354
+max_height = 0.0302
+
+[pool_035]
+position = 47.3514, 0.4010, -281.4195
+rotation = 0.0
+size_xz = 1.2991, 0.8547
+max_height = 0.0240
+
+[pool_036]
+position = 55.7002, 0.3923, -153.7699
+rotation = 0.0
+size_xz = 1.5863, 0.6800
+max_height = 0.0257
+
+[pool_037]
+position = -183.2614, 0.3888, 54.8910
+rotation = 0.0
+size_xz = 1.1128, 0.8941
+max_height = 0.0349
+
+[pool_038]
+position = -18.1500, 0.4020, -9.9500
+rotation = 0.0
+size_xz = 0.8940, 0.6716
+max_height = 0.0240
+
+[pool_039]
+position = -118.1830, 0.4241, 24.6505
+rotation = 0.0
+size_xz = 0.9712, 1.0249
+max_height = 0.0240
+
+[pool_040]
+position = -197.2055, -0.1485, 133.8462
+rotation = 0.0
+size_xz = 1.1946, 0.8568
+max_height = 0.0348
+
+[pool_041]
+position = -54.7283, 0.3636, -23.5003
+rotation = 0.0
+size_xz = 0.8836, 0.8220
+max_height = 0.0240
+
+[pool_042]
+position = -110.6500, 0.4020, 60.0500
+rotation = 0.0
+size_xz = 1.5095, 0.8098
+max_height = 0.0240

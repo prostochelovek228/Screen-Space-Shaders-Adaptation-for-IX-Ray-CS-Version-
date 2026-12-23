@@ -1,0 +1,138 @@
+local values = {}
+local handlers = {}
+
+function ssfx_get_setting(module_name, var_name, default_script, default_val)
+    default_val = default_val or 0
+
+    if values[var_name] ~= nil then return values[var_name] end
+
+    if ui_mcm and type(ui_mcm.get) == "function" then
+        local setting = ui_mcm.get("ssfx_module/" .. module_name .. "/" .. var_name .. "_mcm")
+        if setting ~= nil then return setting end
+    end
+
+    local defaults = default_script and default_script.ssfx_default_settings
+    if defaults and defaults[var_name] ~= nil then return defaults[var_name] end
+    return default_val
+end
+
+function rain_exposure()
+    if level.rain_hemi then return level.rain_hemi() end
+    local rain = level.rain_factor()
+    if rain <= 0 then return 0 end
+    if not level.get_rain_volume then return 1 end
+    return clamp(2 * level.get_rain_volume() / (1 + rain), 0, 1)
+end
+
+local function changed(group, name, value)
+    local owner = handlers[name]
+    if not owner or value == nil or values[name] == value then return end
+    values[name] = value
+    owner.on_option_change()
+end
+
+function on_game_start()
+    if not SetOptionTitle or not SetOptionAddonName then return end
+    SetOptionTitle("st_sss_title")
+    SetOptionAddonName("st_sss_addon")
+    SetOptionScriptVersion("24.1")
+    SetOptionAuthors("Ascii1457")
+    RegisterScriptCallback("on_init_ixr_options", function(ref)
+        local function setting(section, owner, defaults, key, lo, hi, step)
+            local initial = defaults.ssfx_default_settings[key]
+            local widget
+            if type(initial) == "boolean" then
+                widget = ref.check_box(initial)
+            elseif step == 1 then
+                widget = ref.ceil_track_bar(initial, lo, hi, step)
+            else
+                widget = ref.track_bar(initial, lo, hi, step)
+            end
+            handlers[key] = owner
+            ref.register_option("st_sss_" .. section, key, "st_sss_" .. key, widget, changed)
+        end
+
+        local function toggle(section, key, command)
+            local state = get_console():get_string(command)
+            local yes, no = "on", "off"
+            if state == "true" or state == "false" then yes, no = "true", "false" end
+            if state ~= yes and state ~= no then return end
+            ref.register_option("st_sss_" .. section, key, "st_sss_" .. key,
+                ref.check_box(state == yes), function(group, name, value)
+                    if type(value) ~= "boolean" then return end
+                    local target = value and yes or no
+                    local current = get_console()
+                    if current:get_string(command) ~= target then
+                        current:execute(command .. " " .. target)
+                    end
+                end)
+        end
+
+        local function scale(section, key, command, low, high, step)
+            local initial = tonumber(get_console():get_string(command))
+            if not initial or initial < low or initial > high then return end
+            ref.register_option("st_sss_" .. section, key, "st_sss_" .. key,
+                ref.track_bar(initial, low, high, step), function(group, name, value)
+                    local number = tonumber(value)
+                    if not number or number < low or number > high then return end
+                    local console = get_console()
+                    local current = tonumber(console:get_string(command))
+                    if current and math.abs(current - number) > 0.0001 then
+                        console:execute(command .. " " .. string.format("%g", number))
+                    end
+                end)
+        end
+
+        local function quality(section, key, command, modes)
+            local current = get_console():get_string(command)
+            local selected
+            for index, token in ipairs(modes) do
+                if token == current then selected = index end
+            end
+            if not selected then return end
+            ref.register_option("st_sss_" .. section, key, "st_sss_" .. key,
+                ref.ceil_track_bar(selected - 1, 0, #modes - 1, 1), function(group, name, value)
+                    local number = tonumber(value)
+                    if not number then return end
+                    local token = modes[number + 1]
+                    local console = get_console()
+                    if token and console:get_string(command) ~= token then
+                        console:execute(command .. " " .. token)
+                    end
+                end)
+        end
+
+        toggle("surfaces", "wet_surfaces", "r3_dynamic_wet_surfaces")
+        toggle("surfaces", "puddle_meshes", "r4_puddles")
+        toggle("surfaces", "reflections", "r4_sslr_reflections")
+        toggle("surfaces", "water_reflections", "r4_sslr_water")
+        toggle("surfaces", "parallax", "r2_steep_parallax")
+        toggle("surfaces", "detail_bump", "r2_detail_bump")
+        toggle("light", "hud_shadows", "r4_hud_shadows")
+        toggle("light", "light_volumes", "r2_volumetric_lights")
+        toggle("light", "foliage_shadows", "r2_sun_details")
+        quality("light", "ao_mode", "r2_ssao_mode", {"ui_mm_ssao", "ui_mm_gtao"})
+        toggle("camera", "dof", "r2_dof_enable")
+        toggle("camera", "visor", "r2_use_rain_drops")
+        quality("camera", "motion", "r4_mblur_quality", {"st_opt_off", "st_opt_low", "st_opt_medium", "st_opt_high"})
+        scale("camera", "motion_power", "r4_mblur_power", 0, 1, 0.05)
+        scale("camera", "bloom", "r2_bloom_amount", 0, 0.2, 0.005)
+
+        local wet = ssfx_wetness_settings
+        local shadow = ssfx_shadows_settings
+        local sound = ssfx_rain_footsteps_settings
+        setting("rain", ssfx_wetness, wet, "cover_res", 1, 4, 1)
+        setting("rain", ssfx_wetness, wet, "cover_distance", 15, 60, 1)
+        setting("light", ssfx_shadows, shadow, "lod_quality", 0.5, 1, 0.05)
+        setting("light", ssfx_shadows, shadow, "volumetric_force")
+        setting("light", ssfx_shadows, shadow, "volumetric_int", 0, 2, 0.05)
+        setting("light", ssfx_shadows, shadow, "volumetric_quality", 0.5, 2, 0.1)
+        setting("sound", ssfx_rain_footsteps, sound, "main_vol", 0, 1, 0.05)
+        setting("sound", ssfx_rain_footsteps, sound, "vol_rnd", 0, 0.5, 0.05)
+        setting("sound", ssfx_rain_footsteps, sound, "multi_no_rain", 0, 1, 0.05)
+        setting("sound", ssfx_rain_footsteps, sound, "multi_walk", 0, 2, 0.05)
+        setting("sound", ssfx_rain_footsteps, sound, "multi_run", 0, 2, 0.05)
+        setting("sound", ssfx_rain_footsteps, sound, "jump_vol", 0, 1, 0.05)
+        setting("sound", ssfx_rain_footsteps, sound, "land_vol", 0, 1, 0.05)
+    end)
+end

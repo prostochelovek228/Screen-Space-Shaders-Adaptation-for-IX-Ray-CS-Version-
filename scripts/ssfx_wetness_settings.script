@@ -1,0 +1,4 @@
+ssfx_default_settings = {
+    ["cover_res"] = 1,
+    ["cover_distance"] = 30,
+}

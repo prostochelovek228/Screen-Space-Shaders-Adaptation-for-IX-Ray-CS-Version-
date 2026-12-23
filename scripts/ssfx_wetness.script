@@ -1,0 +1,16 @@
+module_installed = true
+
+function on_option_change()
+    local module_id = "ssfx_wetness/ssfx_wet_surf"
+    local resolution = ssfx_001_mcm.ssfx_get_setting(module_id, "cover_res", ssfx_wetness_settings, 1)
+    local distance = ssfx_001_mcm.ssfx_get_setting(module_id, "cover_distance", ssfx_wetness_settings, 30)
+    local console = get_console()
+    console:execute("r3_dynamic_wet_surfaces_sm_res " .. math.pow(2, resolution + 6))
+    console:execute("r3_dynamic_wet_surfaces_far " .. distance)
+end
+
+function on_game_start()
+    RegisterScriptCallback("on_option_change", on_option_change)
+
+    on_option_change()
+end

@@ -1,0 +1,12 @@
+ssfx_default_settings =
+{
+    ["main_vol"]        = 0.4,
+    ["vol_rnd"]         = 0.15,
+
+    ["multi_no_rain"]   = 0.3,
+    ["multi_walk"]      = 0.33,
+    ["multi_run"]       = 1.4,
+
+    ["jump_vol"]        = 0.7,
+    ["land_vol"]        = 0.7,
+}

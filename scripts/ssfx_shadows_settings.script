@@ -1,0 +1,6 @@
+ssfx_default_settings = {
+    ["lod_quality"] = 1,
+    ["volumetric_force"] = true,
+    ["volumetric_int"] = 0.6,
+    ["volumetric_quality"] = 1.5,
+}

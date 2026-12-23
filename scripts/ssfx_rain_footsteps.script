@@ -1,0 +1,161 @@
+local ssfx_rf_vol = 0
+local ssfx_rf_vol_variation = 0
+
+local ssfx_rf_vol_multi_without_rain = 0
+local ssfx_rf_vol_multi_walk = 0
+local ssfx_rf_vol_multi_run = 0
+
+local ssfx_rf_jump_vol = 0
+local ssfx_rf_land_vol = 0
+
+module_installed = true
+
+local Rain_Hemi = 0
+local Rain_Factor = 0
+
+local Footstep_Snd = {}
+local Footstep_Jump_Snd = {}
+local Footstep_Land_Snd = {}
+
+local Weapon_Aiming = 0
+
+local Last_Snd = -1
+local JL_Counter = { ["jump"] = 0, ["land"] = 0 }
+
+function actor_on_first_update()
+    Rain_Hemi = 0
+    Rain_Factor = 0
+    Weapon_Aiming = 0
+    Last_Snd = -1
+    JL_Counter.jump, JL_Counter.land = 0, 0
+end
+
+local sounds_ready = false
+function on_game_load()
+    sounds_ready = false
+    local fs = getFS()
+    for prefix, count in pairs({rain_ = 8, rain_jump_ = 3, rain_land_ = 3}) do
+        for i = 1, count do
+            local file = [[material\human\step\]] .. prefix .. string.format("%02d.ogg", i)
+            if not fs:exist("$game_sounds$", file) then
+                printf("! SSS missing sound %s", file)
+                return
+            end
+        end
+    end
+
+    Footstep_Snd[0] = sound_object([[material\human\step\rain_01]])
+    Footstep_Snd[1] = sound_object([[material\human\step\rain_02]])
+    Footstep_Snd[2] = sound_object([[material\human\step\rain_03]])
+    Footstep_Snd[3] = sound_object([[material\human\step\rain_04]])
+    Footstep_Snd[4] = sound_object([[material\human\step\rain_05]])
+    Footstep_Snd[5] = sound_object([[material\human\step\rain_06]])
+    Footstep_Snd[6] = sound_object([[material\human\step\rain_07]])
+    Footstep_Snd[7] = sound_object([[material\human\step\rain_08]])
+
+    Footstep_Jump_Snd[0] = sound_object([[material\human\step\rain_jump_01]])
+    Footstep_Jump_Snd[1] = sound_object([[material\human\step\rain_jump_02]])
+    Footstep_Jump_Snd[2] = sound_object([[material\human\step\rain_jump_03]])
+
+    Footstep_Land_Snd[0] = sound_object([[material\human\step\rain_land_01]])
+    Footstep_Land_Snd[1] = sound_object([[material\human\step\rain_land_02]])
+    Footstep_Land_Snd[2] = sound_object([[material\human\step\rain_land_03]])
+    sounds_ready = true
+end
+function actor_on_footstep(actor, power, play, grounded)
+    if not db.actor or not sounds_ready or play == false or grounded == false then return end
+
+    local Base_Vol = clamp((level.rain_wetness and level.rain_wetness() or level.rain_factor()) * 2.0, 0.0, 1.0)
+
+    if Base_Vol > 0 then
+        Rain_Hemi = ssfx_001_mcm.rain_exposure()
+        Rain_Factor = clamp(level.rain_factor(), ssfx_rf_vol_multi_without_rain, 1.0)
+
+        Base_Vol = Base_Vol * Rain_Hemi * Rain_Factor
+
+        if (Base_Vol < 0.05) then return end
+
+        local state = EMovementStates.eReal
+
+        local Actor_Crouch = ssfx_rf_vol_multi_walk * (db.actor:get_movement_state(state, EMoveCommand.mcCrouch) and 1 or 0)
+        local Actor_Walk = ssfx_rf_vol_multi_walk * (db.actor:get_movement_state(state, EMoveCommand.mcAccel) and 1 or 0)
+        local Actor_Aiming = ssfx_rf_vol_multi_walk * Weapon_Aiming
+
+        local Actor_Sprint = db.actor:get_movement_state(state, EMoveCommand.mcSprint)
+
+        local Vol_Mod = 1.0 - (Actor_Crouch + Actor_Walk + Actor_Aiming)
+        Vol_Mod = Actor_Sprint and ssfx_rf_vol_multi_run or Vol_Mod
+
+        local rand = math.random(0, 7)
+
+        if rand == Last_Snd then
+            rand = (Last_Snd + 1) % 8
+        end
+
+        local variation = math.random(0.0, ssfx_rf_vol_variation * 100) / 100
+
+        Footstep_Snd[rand]:play(db.actor,0,sound_object.s2d)
+        Footstep_Snd[rand].volume = clamp(Base_Vol * (ssfx_rf_vol + variation) * Vol_Mod, 0.0, 1.0);
+
+        Last_Snd = rand
+    end
+end
+
+local function actor_on_jump()
+    if ssfx_rf_jump_vol > 0 then
+        ssfx_JumpLand_Snd(Footstep_Jump_Snd, ssfx_rf_jump_vol, "jump")
+    end
+end
+
+local function actor_on_land()
+    if ssfx_rf_land_vol > 0 then
+        ssfx_JumpLand_Snd(Footstep_Land_Snd, ssfx_rf_land_vol, "land")
+    end
+end
+
+function ssfx_JumpLand_Snd(SndDB, Vol, CntStr)
+    if not sounds_ready then return end
+    local rain = level.rain_factor()
+    local exposure = ssfx_001_mcm.rain_exposure()
+    if rain > 0 and exposure > 0.1 then
+        SndDB[JL_Counter[CntStr]]:play(db.actor,0,sound_object.s2d)
+        SndDB[JL_Counter[CntStr]].volume = clamp(Vol * exposure * math.max(rain, ssfx_rf_vol_multi_without_rain), 0, 1)
+
+        JL_Counter[CntStr] = (JL_Counter[CntStr] + 1) % 3
+    end
+end
+
+local function ssfx_aim_in()
+    Weapon_Aiming = 1
+end
+
+local function ssfx_aim_out()
+    Weapon_Aiming = 0
+end
+
+function on_option_change()
+    local module_id = "ssfx_rain_module/ssfx_rain_footsteps"
+    ssfx_rf_vol = ssfx_001_mcm.ssfx_get_setting(module_id, "main_vol", ssfx_rain_footsteps_settings)
+    ssfx_rf_vol_variation = ssfx_001_mcm.ssfx_get_setting(module_id, "vol_rnd", ssfx_rain_footsteps_settings)
+
+    ssfx_rf_vol_multi_without_rain = ssfx_001_mcm.ssfx_get_setting(module_id, "multi_no_rain", ssfx_rain_footsteps_settings)
+    ssfx_rf_vol_multi_walk = ssfx_001_mcm.ssfx_get_setting(module_id, "multi_walk", ssfx_rain_footsteps_settings)
+    ssfx_rf_vol_multi_run = ssfx_001_mcm.ssfx_get_setting(module_id, "multi_run", ssfx_rain_footsteps_settings)
+
+    ssfx_rf_jump_vol = ssfx_001_mcm.ssfx_get_setting(module_id, "jump_vol", ssfx_rain_footsteps_settings)
+    ssfx_rf_land_vol = ssfx_001_mcm.ssfx_get_setting(module_id, "land_vol", ssfx_rain_footsteps_settings)
+end
+
+function on_game_start()
+    RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+    RegisterScriptCallback("on_option_change", on_option_change)
+    RegisterScriptCallback("on_game_load", on_game_load)
+
+    RegisterScriptCallback("actor_on_weapon_zoom_in", ssfx_aim_in)
+    RegisterScriptCallback("actor_on_weapon_zoom_out", ssfx_aim_out)
+    RegisterScriptCallback("actor_on_jump_begin", actor_on_jump)
+    RegisterScriptCallback("actor_on_jump_end", actor_on_land)
+    RegisterScriptCallback("actor_on_footstep",actor_on_footstep)
+
+    on_option_change()
+end
