@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+    <string id="st_sss_title"><text>SSS</text></string>
+    <string id="st_sss_addon"><text>Screen Space Shaders</text></string>
+    <string id="st_sss_rain"><text>Rain and shelter</text></string>
+    <string id="st_sss_light"><text>Shadows and volumetric light</text></string>
+    <string id="st_sss_sound"><text>Wet footsteps</text></string>
+    <string id="st_sss_cover_res"><text>Shelter map (1–4, 128–1024 px)</text></string>
+    <string id="st_sss_cover_distance"><text>Wet surface distance, m</text></string>
+    <string id="st_sss_lod_quality"><text>Shadow quality</text></string>
+    <string id="st_sss_volumetric_force"><text>Volumetric lighting</text></string>
+    <string id="st_sss_volumetric_int"><text>Light shaft intensity</text></string>
+    <string id="st_sss_volumetric_quality"><text>Light shaft quality</text></string>
+    <string id="st_sss_main_vol"><text>Step volume</text></string>
+    <string id="st_sss_vol_rnd"><text>Volume variation</text></string>
+    <string id="st_sss_multi_no_rain"><text>Volume after rain</text></string>
+    <string id="st_sss_multi_walk"><text>Walking</text></string>
+    <string id="st_sss_multi_run"><text>Running</text></string>
+    <string id="st_sss_jump_vol"><text>Jump</text></string>
+    <string id="st_sss_land_vol"><text>Landing</text></string>
+    <string id="st_sss_surfaces"><text>Surfaces and reflections</text></string>
+    <string id="st_sss_wet_surfaces"><text>Wet surfaces</text></string>
+    <string id="st_sss_puddle_meshes"><text>IX-Ray puddle geometry</text></string>
+    <string id="st_sss_reflections"><text>Screen space reflections</text></string>
+    <string id="st_sss_water_reflections"><text>Water reflections</text></string>
+    <string id="st_sss_camera"><text>Camera and lens</text></string>
+    <string id="st_sss_parallax"><text>Parallax mapping</text></string>
+    <string id="st_sss_detail_bump"><text>Detail bump mapping</text></string>
+    <string id="st_sss_hud_shadows"><text>Weapon shadows</text></string>
+    <string id="st_sss_light_volumes"><text>Volumetric local lights</text></string>
+    <string id="st_sss_foliage_shadows"><text>Grass shadows</text></string>
+    <string id="st_sss_ao_mode"><text>SSS occlusion (0 SSAO, 1 GTAO)</text></string>
+    <string id="st_sss_dof"><text>Depth of field</text></string>
+    <string id="st_sss_visor"><text>IX-Ray visor drops</text></string>
+    <string id="st_sss_motion"><text>Motion blur (0 off, 1–3 quality)</text></string>
+    <string id="st_sss_motion_power"><text>Motion blur strength</text></string>
+    <string id="st_sss_bloom"><text>Bloom strength</text></string>
+</string_table>
